@@ -1,0 +1,87 @@
+<section class="auth-page">
+  <div class="auth-showcase surface-panel">
+    <span class="pill-badge">
+      <i class="bi bi-heart-pulse"></i>
+      Тихое место для заметок
+    </span>
+    <h1>Возвращайтесь к своим мыслям без лишнего шума.</h1>
+    <p>
+      Записывайте события дня, следите за настроением и держите важные моменты в одном
+      аккуратном пространстве.
+    </p>
+
+    <div class="showcase-points">
+      <div>
+        <strong>Личные записи</strong>
+        <span>Быстрый доступ к дневнику и медиа.</span>
+      </div>
+      <div>
+        <strong>История настроения</strong>
+        <span>Наглядный ритм дней и самочувствия.</span>
+      </div>
+      <div>
+        <strong>Спокойный интерфейс</strong>
+        <span>Ничего лишнего между вами и записью.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-card surface-panel">
+    <div class="auth-card-header">
+      <span class="pill-badge">Вход</span>
+      <h2>С возвращением</h2>
+      <p>Войдите, чтобы продолжить работу с дневником.</p>
+    </div>
+
+    <form (ngSubmit)="onLogin($event)" class="auth-form" novalidate>
+      <div class="form-group">
+        <label for="username" class="app-label">
+          <i class="bi bi-person"></i>
+          <span>Логин</span>
+        </label>
+        <input
+          type="text"
+          id="username"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Введите логин"
+          class="app-input"
+          [disabled]="isLoading"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="app-label">
+          <i class="bi bi-lock"></i>
+          <span>Пароль</span>
+        </label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Введите пароль"
+          class="app-input"
+          [disabled]="isLoading"
+          required
+        />
+      </div>
+
+      <div *ngIf="errorMessage" class="app-alert app-alert-danger">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <button type="submit" class="app-btn app-btn-primary auth-submit" [disabled]="isLoading">
+        <i class="bi" [class.bi-arrow-right-circle]="!isLoading" [class.bi-arrow-repeat]="isLoading"></i>
+        <span>{{ isLoading ? 'Входим...' : 'Войти' }}</span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <span>Нет аккаунта?</span>
+      <a routerLink="/register">Создать профиль</a>
+    </div>
+  </div>
+</section>

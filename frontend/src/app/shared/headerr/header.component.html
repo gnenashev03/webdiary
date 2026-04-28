@@ -1,0 +1,31 @@
+<header class="app-header" *ngIf="isAuthenticated">
+  <div class="header-inner">
+    <div class="brand-block">
+      <a class="brand-mark" routerLink="/diary" aria-label="На главную">
+        <i class="bi bi-journal-richtext"></i>
+      </a>
+      <div class="brand-copy">
+        <strong>Личный дневник</strong>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a class="header-link" routerLink="/entries/new">
+        <i class="bi bi-plus-lg"></i>
+        <span>Новая запись</span>
+      </a>
+
+      <a class="user-chip" routerLink="/profile" *ngIf="currentUser">
+        <span class="user-avatar">{{ currentUser.username.charAt(0).toUpperCase() }}</span>
+        <span class="user-meta">
+          <strong>{{ currentUser.username }}</strong>
+          <small>{{ currentUser.email }}</small>
+        </span>
+      </a>
+
+      <button class="logout-btn" type="button" (click)="onLogout()">
+        <span>Выйти</span>
+      </button>
+    </div>
+  </div>
+</header>

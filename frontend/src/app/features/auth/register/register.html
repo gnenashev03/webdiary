@@ -1,0 +1,110 @@
+<section class="register-page">
+  <div class="register-card surface-panel">
+    <div class="register-header">
+      <span class="pill-badge">
+        <i class="bi bi-stars"></i>
+        Новый профиль
+      </span>
+      <h1>Создайте своё пространство для записей.</h1>
+      <p>Пара минут на регистрацию — и дневник готов к работе.</p>
+    </div>
+
+    <form (ngSubmit)="onRegister()" class="register-form" novalidate>
+      <div class="register-grid">
+        <div class="form-group">
+          <label for="username" class="app-label">
+            <i class="bi bi-person"></i>
+            <span>Логин</span>
+          </label>
+          <input
+            type="text"
+            id="username"
+            [(ngModel)]="username"
+            name="username"
+            class="app-input"
+            placeholder="Придумайте логин"
+            [disabled]="isLoading"
+            required
+            minlength="3"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="app-label">
+            <i class="bi bi-envelope"></i>
+            <span>Email</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            [(ngModel)]="email"
+            name="email"
+            class="app-input"
+            placeholder="example@mail.com"
+            [disabled]="isLoading"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="register-grid">
+        <div class="form-group">
+          <label for="password" class="app-label">
+            <i class="bi bi-lock"></i>
+            <span>Пароль</span>
+          </label>
+          <input
+            type="password"
+            id="password"
+            [(ngModel)]="password"
+            name="password"
+            class="app-input"
+            placeholder="Минимум 6 символов"
+            [disabled]="isLoading"
+            required
+            minlength="6"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword" class="app-label">
+            <i class="bi bi-shield-lock"></i>
+            <span>Повтор пароля</span>
+          </label>
+          <input
+            type="password"
+            id="confirmPassword"
+            [(ngModel)]="confirmPassword"
+            name="confirmPassword"
+            class="app-input"
+            placeholder="Повторите пароль"
+            [disabled]="isLoading"
+            required
+          />
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="app-alert app-alert-danger">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <div *ngIf="successMessage" class="app-alert app-alert-success">
+        <i class="bi bi-check-circle-fill"></i>
+        <span>{{ successMessage }}</span>
+      </div>
+
+      <div class="register-actions">
+        <button type="submit" class="app-btn app-btn-primary" [disabled]="isLoading">
+          <i class="bi bi-person-plus"></i>
+          <span>{{ isLoading ? 'Регистрируем...' : 'Зарегистрироваться' }}</span>
+        </button>
+
+        <a routerLink="/login" class="app-btn app-btn-secondary">
+          <i class="bi bi-arrow-left"></i>
+          <span>У меня уже есть аккаунт</span>
+        </a>
+      </div>
+    </form>
+  </div>
+</section>

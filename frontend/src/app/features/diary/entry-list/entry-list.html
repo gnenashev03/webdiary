@@ -1,0 +1,109 @@
+<section class="page-shell diary-page">
+  <header class="page-header">
+    <div class="page-header-copy">
+      <span class="pill-badge">
+        <i class="bi bi-journal-richtext"></i>
+        Дневник
+      </span>
+      <h1>Ваши записи в одном ритме.</h1>
+      <p>
+        Просматривайте мысли, возвращайтесь к важным моментам и быстро редактируйте то,
+        что хочется сохранить точнее.
+      </p>
+    </div>
+
+    <a class="app-btn app-btn-primary" routerLink="/entries/new">
+      <i class="bi bi-plus-lg"></i>
+      <span>Новая запись</span>
+    </a>
+  </header>
+
+  <section class="stat-grid diary-stats">
+    <div class="stat-card">
+      <strong>{{ entries.length }}</strong>
+      <span>Всего записей</span>
+    </div>
+    <div class="stat-card">
+      <strong>{{ entryMedia.size }}</strong>
+      <span>Записей с медиа</span>
+    </div>
+    <div class="stat-card">
+      <strong>{{ entries[0] ? formatDate(entries[0].createdAt) : '—' }}</strong>
+      <span>Последнее обновление</span>
+    </div>
+  </section>
+
+  <div *ngIf="isLoading" class="entries-grid loading-grid">
+    <div class="entry-card surface-panel" *ngFor="let placeholder of [1, 2, 3]">
+      <div class="entry-skeleton title"></div>
+      <div class="entry-skeleton line"></div>
+      <div class="entry-skeleton line short"></div>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="app-alert app-alert-danger diary-alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <span>{{ errorMessage }}</span>
+  </div>
+
+  <div *ngIf="!isLoading && entries.length === 0 && !errorMessage" class="empty-panel">
+    <i class="bi bi-journal-x"></i>
+    <h3>Пока записей нет</h3>
+    <p>Начните с первой заметки — дальше лента соберётся сама.</p>
+    <a class="app-btn app-btn-primary" routerLink="/entries/new">
+      <i class="bi bi-plus-lg"></i>
+      <span>Создать запись</span>
+    </a>
+  </div>
+
+  <div *ngIf="!isLoading && entries.length > 0" class="entries-grid">
+    <article class="entry-card surface-panel" *ngFor="let entry of entries">
+      <div *ngIf="getEntryMedia(entry.id).length > 0" class="entry-media-strip">
+        <div
+          class="entry-media-cell"
+          *ngFor="let media of getEntryMedia(entry.id) | slice:0:4; let i = index"
+          [class.wide]="getEntryMedia(entry.id).length === 1"
+        >
+          <img [src]="getMediaUrl(media.filePath)" [alt]="media.fileName" class="entry-media-image" />
+          <a [href]="getMediaUrl(media.filePath)" target="_blank" class="entry-media-link">
+            <i class="bi bi-arrows-angle-expand"></i>
+          </a>
+          <div *ngIf="i === 3 && getEntryMedia(entry.id).length > 4" class="entry-media-more">
+            +{{ getEntryMedia(entry.id).length - 4 }}
+          </div>
+        </div>
+      </div>
+
+      <div class="entry-card-body">
+        <div class="entry-card-top">
+          <div>
+            <h2>{{ entry.title }}</h2>
+            <span class="entry-date">
+              <i class="bi bi-calendar3"></i>
+              {{ formatDate(entry.createdAt) }}
+            </span>
+          </div>
+
+          <span *ngIf="entry.moodEmoji" class="entry-mood" [title]="entry.moodName || ''">
+            {{ entry.moodEmoji }}
+          </span>
+        </div>
+
+        <p class="entry-content">
+          {{ entry.content | slice:0:220 }}{{ entry.content.length > 220 ? '...' : '' }}
+        </p>
+
+        <div class="entry-card-actions">
+          <button class="app-btn app-btn-secondary" type="button" (click)="onViewEntry(entry)">
+            <i class="bi bi-pencil-square"></i>
+            <span>Изменить</span>
+          </button>
+          <button class="app-btn app-btn-danger" type="button" (click)="onDeleteEntry(entry.id)">
+            <i class="bi bi-trash3"></i>
+            <span>Удалить</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

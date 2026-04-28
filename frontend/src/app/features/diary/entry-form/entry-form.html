@@ -1,0 +1,175 @@
+<section class="page-shell entry-form-page">
+  <header class="page-header">
+    <div class="page-header-copy">
+      <span class="pill-badge">
+        <i class="bi bi-pencil-square"></i>
+        {{ isEditMode ? 'Редактирование' : 'Новая запись' }}
+      </span>
+      <h1>{{ isEditMode ? 'Обновите запись так, как она ощущается сейчас.' : 'Зафиксируйте день, пока он свежий.' }}</h1>
+      <p>
+        Добавьте заголовок, настроение, текст и фотографии. Интерфейс ниже собран так,
+        чтобы вам было удобно писать длинно и спокойно.
+      </p>
+    </div>
+  </header>
+
+  <div class="entry-form-layout">
+    <aside class="entry-form-aside surface-panel section-panel">
+      <div class="aside-block">
+        <span class="aside-label">Статус</span>
+        <strong>{{ isEditMode ? 'Редактирование' : 'Черновик' }}</strong>
+        <p>{{ selectedMood ? ('Настроение: ' + selectedMood) : 'Можно оставить настроение пустым.' }}</p>
+      </div>
+
+      <div class="aside-block">
+        <span class="aside-label">Материалы</span>
+        <strong>{{ selectedFiles.length + uploadedMedia.length }}</strong>
+        <p>Фотографии уже добавлены или готовы к загрузке.</p>
+      </div>
+
+      <div class="aside-block">
+        <span class="aside-label">Подсказка</span>
+        <p>Если хочется писать свободно, начните с пары фраз, а потом дополняйте детали.</p>
+      </div>
+    </aside>
+
+    <form (ngSubmit)="onSave()" class="entry-form-card surface-panel section-panel">
+      <div class="form-group">
+        <label for="title" class="app-label">
+          <i class="bi bi-type"></i>
+          <span>Заголовок</span>
+        </label>
+        <input
+          type="text"
+          id="title"
+          [(ngModel)]="title"
+          name="title"
+          class="app-input"
+          placeholder="Например: Спокойный вечер и новая идея"
+          [disabled]="isLoading"
+          required
+          maxlength="200"
+        />
+        <small class="app-help">{{ title.length }}/200</small>
+      </div>
+
+      <div class="form-group">
+        <label class="app-label">
+          <i class="bi bi-emoji-smile"></i>
+          <span>Настроение</span>
+        </label>
+
+        <div class="mood-dropdown">
+          <button
+            type="button"
+            class="mood-dropdown-toggle"
+            (click)="toggleMoodDropdown()"
+            [disabled]="isLoading"
+          >
+            <span *ngIf="!selectedMood" class="placeholder-text">Выберите настроение</span>
+            <span *ngIf="selectedMood">{{ selectedMood }}</span>
+            <i class="bi" [class.bi-chevron-down]="!moodDropdownOpen" [class.bi-chevron-up]="moodDropdownOpen"></i>
+          </button>
+
+          <div class="mood-dropdown-menu" *ngIf="moodDropdownOpen">
+            <button
+              type="button"
+              class="mood-dropdown-item"
+              [class.selected]="!selectedMood"
+              (click)="selectMood(null); toggleMoodDropdown()"
+            >
+              Без настроения
+            </button>
+            <button
+              *ngFor="let mood of moods"
+              type="button"
+              class="mood-dropdown-item"
+              [class.selected]="selectedMood === mood.name"
+              (click)="selectMood(mood.name); toggleMoodDropdown()"
+            >
+              {{ mood.emoji }} {{ mood.name }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="content" class="app-label">
+          <i class="bi bi-card-text"></i>
+          <span>Текст записи</span>
+        </label>
+        <textarea
+          id="content"
+          [(ngModel)]="content"
+          name="content"
+          class="app-textarea content-area"
+          placeholder="Опишите день, событие, мысль или состояние..."
+          rows="10"
+          [disabled]="isLoading"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="app-label">
+          <i class="bi bi-images"></i>
+          <span>Фотографии</span>
+        </label>
+
+        <div *ngIf="selectedFiles.length > 0" class="media-grid">
+          <div *ngFor="let file of selectedFiles; let i = index" class="media-card">
+            <img [src]="getFilePreview(file)" alt="Preview" class="media-card-image" />
+            <button type="button" class="media-remove-btn" (click)="removeSelectedFile(i)" title="Удалить фото">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="uploadedMedia.length > 0" class="media-grid">
+          <div *ngFor="let media of uploadedMedia" class="media-card">
+            <img [src]="getMediaUrl(media.filePath)" alt="{{ media.fileName }}" class="media-card-image" />
+            <button type="button" class="media-remove-btn" (click)="removeUploadedMedia(media.id)" title="Удалить">
+              <i class="bi bi-trash3"></i>
+            </button>
+          </div>
+        </div>
+
+        <label class="upload-photo-btn">
+          <i class="bi bi-cloud-arrow-up"></i>
+          <span>Добавить фото</span>
+          <input
+            type="file"
+            accept="image/*"
+            multiple
+            (change)="onFilesSelected($event)"
+            [disabled]="isLoading || isUploading"
+            hidden
+          />
+        </label>
+
+        <div *ngIf="isUploading" class="upload-progress">
+          <div class="progress-track">
+            <div class="progress-value" [style.width.%]="uploadProgress"></div>
+          </div>
+          <small class="app-help">{{ uploadProgress }}% загружено</small>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="app-alert app-alert-danger">
+        <i class="bi bi-exclamation-triangle"></i>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="app-btn app-btn-secondary" (click)="onCancel()" [disabled]="isLoading">
+          <i class="bi bi-arrow-left"></i>
+          <span>Назад</span>
+        </button>
+        <button type="submit" class="app-btn app-btn-primary" [disabled]="isLoading || isUploading">
+          <i class="bi bi-check2-circle"></i>
+          <span>{{ isLoading ? 'Сохраняем...' : 'Сохранить запись' }}</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

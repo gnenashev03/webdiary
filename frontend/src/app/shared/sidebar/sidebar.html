@@ -1,0 +1,25 @@
+<aside class="sidebar">
+  <div class="sidebar-panel">
+    <div class="sidebar-top">
+      <div class="sidebar-title">Рабочее пространство</div>
+      <p>Записи, настроение и профиль в одном спокойном месте.</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a
+        *ngFor="let item of menuItems"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="sidebar-link"
+      >
+        <span class="sidebar-icon">
+          <i class="bi {{ item.icon }}"></i>
+        </span>
+        <span>{{ item.label }}</span>
+      </a>
+    </nav>
+
+    
+  </div>
+</aside>

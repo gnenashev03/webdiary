@@ -1,0 +1,70 @@
+<section class="page-shell tests-page">
+  <header class="page-header">
+    <div class="page-header-copy">
+      <span class="pill-badge">
+        <i class="bi bi-check2-square"></i>
+        Тесты проекта
+      </span>
+      <h1>Результаты тестового покрытия в виде таблицы.</h1>
+      <p>
+        Здесь собраны backend и frontend тесты проекта, их назначение и расположение в репозитории.
+      </p>
+    </div>
+  </header>
+
+  <section class="surface-panel section-panel">
+    <div class="tests-section-header">
+      <h2>Backend</h2>
+      <span class="pill-badge">{{ backendTests.length }} теста</span>
+    </div>
+
+    <div class="tests-table-wrap">
+      <table class="tests-table">
+        <thead>
+          <tr>
+            <th>Набор</th>
+            <th>Файл</th>
+            <th>Проверка</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let test of backendTests">
+            <td>{{ test.suite }}</td>
+            <td>{{ test.file }}</td>
+            <td>{{ test.check }}</td>
+            <td><span class="status-badge backend">{{ test.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="surface-panel section-panel">
+    <div class="tests-section-header">
+      <h2>Frontend</h2>
+      <span class="pill-badge">{{ frontendTests.length }} тестов</span>
+    </div>
+
+    <div class="tests-table-wrap">
+      <table class="tests-table">
+        <thead>
+          <tr>
+            <th>Набор</th>
+            <th>Файл</th>
+            <th>Проверка</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let test of frontendTests">
+            <td>{{ test.suite }}</td>
+            <td>{{ test.file }}</td>
+            <td>{{ test.check }}</td>
+            <td><span class="status-badge frontend">{{ test.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

@@ -1,0 +1,104 @@
+<section class="page-shell mood-history-page">
+  <header class="page-header">
+    <div class="page-header-copy">
+      <span class="pill-badge">
+        <i class="bi bi-calendar3"></i>
+        Календарь записей
+      </span>
+      <h1>Выберите день и посмотрите записи за эту дату.</h1>
+      <p>
+        Календарь показывает, в какие дни вы писали, а справа открывается подборка entry,
+        созданных в выбранную дату.
+      </p>
+    </div>
+  </header>
+
+  <div *ngIf="errorMessage" class="app-alert app-alert-danger">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <span>{{ errorMessage }}</span>
+  </div>
+
+  <div *ngIf="isLoading" class="calendar-loading surface-panel section-panel">
+    <div class="spinner-border" role="status"></div>
+  </div>
+
+  <div *ngIf="!isLoading" class="calendar-layout">
+    <section class="calendar-panel surface-panel section-panel">
+      <div class="calendar-toolbar">
+        <button class="app-btn app-btn-secondary calendar-nav" type="button" (click)="goToPreviousMonth()">
+          <span class="calendar-nav-arrow" aria-hidden="true">&#8249;</span>
+        </button>
+
+        <div class="calendar-toolbar-copy">
+          <h2>{{ formatMonthLabel() }}</h2>
+          <button class="calendar-today-btn" type="button" (click)="goToToday()">Сегодня</button>
+        </div>
+
+        <button class="app-btn app-btn-secondary calendar-nav" type="button" (click)="goToNextMonth()">
+          <span class="calendar-nav-arrow" aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
+
+      <div class="calendar-weekdays">
+        <span *ngFor="let weekday of weekDays">{{ weekday }}</span>
+      </div>
+
+      <div class="calendar-grid">
+        <button
+          *ngFor="let day of calendarDays"
+          type="button"
+          class="calendar-day"
+          [class.outside-month]="!day.isCurrentMonth"
+          [class.selected]="day.isSelected"
+          [class.today]="day.isToday"
+          (click)="selectDay(day)"
+        >
+          <span class="calendar-day-number">{{ day.dayNumber }}</span>
+          <span *ngIf="day.moodEmoji" class="calendar-day-emoji">{{ day.moodEmoji }}</span>
+          <span *ngIf="day.entriesCount > 0" class="calendar-day-count">{{ day.entriesCount }}</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="selected-day-panel surface-panel section-panel">
+      <div class="selected-day-header">
+        <div>
+          <span class="pill-badge">
+            <i class="bi bi-pin-angle"></i>
+            Выбранная дата
+          </span>
+          <h2>{{ formatSelectedDate() }}</h2>
+        </div>
+        <span class="selected-day-count">{{ getEntriesLabel(selectedEntries.length) }}</span>
+      </div>
+
+      <div *ngIf="selectedEntries.length === 0" class="empty-panel selected-day-empty">
+        <i class="bi bi-journal-x"></i>
+        <h3>В этот день записей нет</h3>
+        <p>Попробуйте выбрать другую дату в календаре.</p>
+      </div>
+
+      <div *ngIf="selectedEntries.length > 0" class="selected-entry-list">
+        <article *ngFor="let entry of selectedEntries" class="selected-entry-card">
+          <div class="selected-entry-top">
+            <div>
+              <h3>{{ entry.title }}</h3>
+              <span class="selected-entry-time">
+                <i class="bi bi-clock"></i>
+                {{ formatEntryTime(entry.createdAt) }}
+              </span>
+            </div>
+            <span *ngIf="entry.moodEmoji" class="selected-entry-mood">{{ entry.moodEmoji }}</span>
+          </div>
+
+          <p>{{ entry.content | slice:0:260 }}{{ entry.content.length > 260 ? '...' : '' }}</p>
+
+          <button class="app-btn app-btn-secondary" type="button" (click)="openEntry(entry)">
+            <i class="bi bi-box-arrow-up-right"></i>
+            <span>Открыть запись</span>
+          </button>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>

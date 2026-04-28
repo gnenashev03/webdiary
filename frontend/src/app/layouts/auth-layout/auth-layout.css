@@ -1,0 +1,13 @@
+.auth-layout {
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 249, 242, 0.9), rgba(246, 243, 238, 0.92)),
+    var(--bg-app);
+}
+
+@media (max-width: 640px) {
+  .auth-layout {
+    padding: 14px;
+  }
+}

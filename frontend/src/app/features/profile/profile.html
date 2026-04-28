@@ -1,0 +1,72 @@
+<section class="page-shell profile-page">
+  <header class="page-header">
+    <div class="page-header-copy">
+      <span class="pill-badge">
+        <i class="bi bi-person-circle"></i>
+        Профиль
+      </span>
+      <h1>Ваше личное пространство.</h1>
+      <p>Здесь собрана основная информация об аккаунте и быстрые действия для работы с дневником.</p>
+    </div>
+  </header>
+
+  <div *ngIf="isLoading" class="profile-loading surface-panel section-panel">
+    <div class="spinner-border" role="status"></div>
+  </div>
+
+  <div *ngIf="errorMessage" class="app-alert app-alert-danger">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <span>{{ errorMessage }}</span>
+  </div>
+
+  <div *ngIf="!isLoading && currentUser" class="profile-layout">
+    <section class="profile-hero surface-panel section-panel">
+      <div class="profile-avatar">
+        {{ currentUser.username.charAt(0).toUpperCase() }}
+      </div>
+
+      <div class="profile-hero-copy">
+        <span class="pill-badge">Аккаунт активен</span>
+        <h2>{{ currentUser.username }}</h2>
+        <p>{{ currentUser.email }}</p>
+      </div>
+
+      <div class="profile-hero-meta">
+        <span>С нами с {{ formatDate(currentUser.createdAt) }}</span>
+      </div>
+    </section>
+
+    <section class="profile-details surface-panel section-panel">
+      <div class="detail-row">
+        <span>Логин</span>
+        <strong>{{ currentUser.username }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Email</span>
+        <strong>{{ currentUser.email }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Дата регистрации</span>
+        <strong>{{ formatDate(currentUser.createdAt) }}</strong>
+      </div>
+    </section>
+
+    <section class="profile-actions surface-panel section-panel">
+      <h3>Быстрые действия</h3>
+      <div class="profile-action-list">
+        <button class="app-btn app-btn-primary" routerLink="/diary">
+          <i class="bi bi-journal-text"></i>
+          <span>Перейти к записям</span>
+        </button>
+        <button class="app-btn app-btn-secondary" routerLink="/entries/new">
+          <i class="bi bi-plus-circle"></i>
+          <span>Создать запись</span>
+        </button>
+        <button class="app-btn app-btn-danger" (click)="onLogout()">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Выйти</span>
+        </button>
+      </div>
+    </section>
+  </div>
+</section>

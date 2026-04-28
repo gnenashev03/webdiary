@@ -1,0 +1,68 @@
+.tests-page {
+  display: grid;
+  gap: 24px;
+}
+
+.tests-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.tests-section-header h2 {
+  margin: 0;
+}
+
+.tests-table-wrap {
+  overflow-x: auto;
+}
+
+.tests-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.tests-table th,
+.tests-table td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(64, 43, 30, 0.08);
+}
+
+.tests-table th {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.tests-table td:nth-child(2) {
+  color: var(--text-muted);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.status-badge.backend {
+  background: rgba(31, 138, 112, 0.12);
+  color: #176c59;
+}
+
+.status-badge.frontend {
+  background: rgba(198, 40, 40, 0.12);
+  color: #8e1f1f;
+}
