@@ -1,130 +1,184 @@
+/* 🔹 Центрирование страницы (как .register-page) */
 .auth-page {
-  min-height: calc(100vh - 48px);
-  max-width: 1180px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(360px, 460px);
-  gap: 24px;
-  align-items: stretch;
+  min-height: calc(100vh - 48px);  /* Отступ под хедер, если есть */
+  max-width: 980px;
+  margin: 0 auto;                   /* Горизонтальное центрирование */
+  display: flex;
+  align-items: center;              /* Вертикальное центрирование */
+  justify-content: center;          /* Дополнительное центрирование */
+  padding: 20px;
 }
 
-.auth-showcase,
+/* 🔹 Карточка авторизации */
 .auth-card {
+  width: 100%;
+  max-width: 420px;                 /* Ограничиваем ширину */
+  margin: 0 auto;                   /* Центрируем саму карточку */
   border-radius: 32px;
   padding: 34px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
 }
 
-.auth-showcase {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 640px;
-  background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 248, 241, 0.88)),
-    rgba(255, 255, 255, 0.68);
+/* 🔹 Заголовок карточки */
+.auth-card-header {
+  text-align: center;
+  margin-bottom: 28px;
 }
 
-.auth-showcase h1 {
-  max-width: 640px;
-  margin: 24px 0 12px;
-  font-size: clamp(2.5rem, 5vw, 4.8rem);
-  line-height: 0.95;
-}
-
-.auth-showcase p {
-  max-width: 560px;
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-
-.showcase-points {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.showcase-points div {
-  padding: 18px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.68);
-  border: 1px solid rgba(64, 43, 30, 0.08);
-}
-
-.showcase-points strong {
-  display: block;
-  margin-bottom: 8px;
-}
-
-.showcase-points span {
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
-.auth-card {
-  align-self: center;
-  background: rgba(255, 255, 255, 0.9);
+.auth-card-header .pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
 }
 
 .auth-card-header h2 {
-  margin: 18px 0 6px;
+  margin: 12px 0 6px;
   font-size: 2rem;
+  color: #333;
 }
 
 .auth-card-header p {
-  margin: 0 0 28px;
-  color: var(--text-muted);
+  margin: 0;
+  color: var(--text-muted, #666);
+  font-size: 0.95rem;
 }
 
+/* 🔹 Форма */
 .auth-form {
   display: grid;
   gap: 18px;
 }
 
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #555;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.app-label i {
+  color: #667eea;
+}
+
+.app-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  background: #fafafa;
+}
+
+.app-input:focus {
+  outline: none;
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.app-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 🔹 Уведомления */
+.app-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.app-alert-danger {
+  background: #fff5f5;
+  color: #c53030;
+  border: 1px solid #feb2b2;
+}
+
+/* 🔹 Кнопка */
 .auth-submit {
   width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s;
   margin-top: 6px;
 }
 
+.app-btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+}
+
+.app-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.app-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 🔹 Подвал */
 .auth-footer {
   margin-top: 20px;
   display: flex;
   justify-content: center;
   gap: 8px;
-  color: var(--text-muted);
+  color: var(--text-muted, #666);
+  font-size: 0.95rem;
 }
 
 .auth-footer a {
-  color: var(--accent);
+  color: var(--accent, #667eea);
   font-weight: 700;
   text-decoration: none;
 }
 
-@media (max-width: 980px) {
-  .auth-page {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-
-  .auth-showcase {
-    min-height: auto;
-  }
-
-  .showcase-points {
-    grid-template-columns: 1fr;
-  }
+.auth-footer a:hover {
+  text-decoration: underline;
 }
 
-@media (max-width: 640px) {
+/* 🔹 Адаптивность */
+@media (max-width: 720px) {
   .auth-page {
-    gap: 16px;
+    padding: 16px;
   }
 
-  .auth-showcase,
   .auth-card {
     padding: 22px;
     border-radius: 24px;
+  }
+
+  .auth-card-header h2 {
+    font-size: 1.5rem;
   }
 }

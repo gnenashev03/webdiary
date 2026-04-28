@@ -10,11 +10,7 @@
     </div>
 
     <div class="header-actions">
-      <a class="header-link" routerLink="/entries/new">
-        <i class="bi bi-plus-lg"></i>
-        <span>Новая запись</span>
-      </a>
-
+      
       <a class="user-chip" routerLink="/profile" *ngIf="currentUser">
         <span class="user-avatar">{{ currentUser.username.charAt(0).toUpperCase() }}</span>
         <span class="user-meta">

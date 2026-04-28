@@ -40,7 +40,6 @@ public class SecurityConfig {
                                 "/diary",
                                 "/profile",
                                 "/mood-history",
-                                "/tests",
                                 "/entries/new",
                                 "/entries/*/edit",
                                 "/**/*.js",

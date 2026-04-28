@@ -12,9 +12,9 @@ public class SpaForwardController {
             "/diary",
             "/profile",
             "/mood-history",
-            "/tests",
             "/entries/new",
-            "/entries/{id:[0-9]+}/edit"
+            "/entries/{id:[0-9]+}/edit",
+            "/tests"
     })
     public String forwardToIndex() {
         return "forward:/index.html";

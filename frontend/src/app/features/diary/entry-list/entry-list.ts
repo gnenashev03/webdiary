@@ -83,26 +83,21 @@ export class EntryList implements OnInit {
  getMediaUrl(filePath: string): string {
   console.log('🔍 Raw filePath:', filePath);
   
-  // 🔑 ШАГ 1: Сначала конвертируем \ в / (Windows → Unix)
   let cleanPath = filePath.replace(/\\/g, '/');
   console.log('  1. После \\ → /:', cleanPath);
   
-  // 🔑 ШАГ 2: Убираем ./ или ../ с начала (теперь, когда все /)
   cleanPath = cleanPath.replace(/^\.\//, '').replace(/^\.\.\//, '');
   console.log('  2. После удаления ./ :', cleanPath);
   
-  // 🔑 ШАГ 3: Убираем ведущий слэш, если есть
   cleanPath = cleanPath.replace(/^\//, '');
   console.log('  3. После удаления ведущего /:', cleanPath);
-  
-  // 🔑 ШАГ 4: Добавляем uploads/ ТОЛЬКО если его нет
   if (!cleanPath.startsWith('uploads/')) {
     cleanPath = 'uploads/' + cleanPath;
   }
   console.log('  4. После проверки uploads/:', cleanPath);
   
   const result = '/' + cleanPath;
-  console.log('✅ Final URL:', result);
+  console.log(' Final URL:', result);
   return result;
 }
   openImage(filePath: string): void {

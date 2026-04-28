@@ -25,5 +25,6 @@
     <properties>
         <java.version>17</java.version>
         <jjwt.version>0.12.5</jjwt.version>
+        <server.port>8040</server.port>
     </properties>
 </project>

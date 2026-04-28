@@ -23,12 +23,9 @@
       <strong>{{ entries.length }}</strong>
       <span>Всего записей</span>
     </div>
+   
     <div class="stat-card">
-      <strong>{{ entryMedia.size }}</strong>
-      <span>Записей с медиа</span>
-    </div>
-    <div class="stat-card">
-      <strong>{{ entries[0] ? formatDate(entries[0].createdAt) : '—' }}</strong>
+      <strong>{{ entries[entries.length-1] ? formatDate(entries[entries.length-1].createdAt) : '—' }}</strong>
       <span>Последнее обновление</span>
     </div>
   </section>
