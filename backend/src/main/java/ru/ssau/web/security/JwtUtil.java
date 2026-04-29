@@ -101,7 +101,13 @@ public class JwtUtil {
     }
 
     public Boolean validateToken(String token, UserDetails userDetails) {
+    try {
         final String username = extractUsername(token);
         return (username.equals(userDetails.getUsername()) && !isTokenExpired(token));
+    } catch (ExpiredJwtException e) {
+        return false;
+    } catch (Exception e) {
+        return false;
     }
+}
 }

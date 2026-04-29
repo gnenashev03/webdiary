@@ -73,7 +73,7 @@
 }
 
 .app-label i {
-  color: #667eea;
+  color:  var(--text-muted);
 }
 
 .app-input {
@@ -131,7 +131,7 @@
 }
 
 .app-btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background:  var(--text-muted);
   color: white;
   border: none;
 }
@@ -158,7 +158,7 @@
 }
 
 .auth-footer a {
-  color: var(--accent, #667eea);
+  color: var(--accent, #73dacb);
   font-weight: 700;
   text-decoration: none;
 }
